@@ -1,18 +1,24 @@
 package com.itgroup;
 
+import com.itgroup.bean.Iteams;
 import com.itgroup.bean.Member;
+import com.itgroup.dao.IteamsDao;
 import com.itgroup.dao.MemberDao;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class GameManager {
     private MemberDao mdao =null;
+    private IteamsDao idao =null;
     private Scanner scan = null ;
 
     public GameManager() {
         this.mdao = new MemberDao();
+        this.idao = new IteamsDao();
         scan = new Scanner(System.in);
     }
 
@@ -157,5 +163,34 @@ public class GameManager {
         }
 
 
+    }
+
+    public void selectAlliteams() {
+        List<Iteams> iteamsList = idao.selectAlliteams();
+
+        System.out.println("아이템 명\t효과");
+        for (Iteams bean : iteamsList){
+            String iteanname = bean.getIteamname();
+            String effect = bean.getEffect();
+            String message = iteanname + "\t" + effect ;
+            System.out.println(message);
+        }
+
+    }
+
+    public void selectperiodic() {
+        List<Iteams> iteamsList = idao.selectAlliteams();
+
+        System.out.println("아이템  \t 조합표");
+        for (Iteams bean : iteamsList){
+            if (bean.getPeriodic() != null){
+                String periodic = bean.getPeriodic();
+                String name = bean.getIteamname();
+                String message =name + " \t " + periodic ;
+                System.out.println(message);
+            }else {
+
+            }
+        }
     }
 }
